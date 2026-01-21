@@ -1,0 +1,49 @@
+/* ================================================= */
+/* CONTAINER */
+/* ================================================= */
+.header-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.7rem 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ================================================= */
+/* MENU */
+/* ================================================= */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  flex: 1;
+  min-width: 0;
+
+  overflow-x: auto;
+  white-space: nowrap;
+
+  padding-right: 12px; /* 🔥 cria respiro antes do botão */
+}
+
+/* ================================================= */
+/* AÇÕES */
+/* ================================================= */
+.header-actions {
+  flex-shrink: 0;        /* 🔥 nunca invade o menu */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 6px;
+  z-index: 2;            /* fica acima sem sobrepor */
+}
+
+/* ================================================= */
+/* BOTÃO LOGIN */
+/* ================================================= */
+.login-btn {
+  position: relative;   /* remove sobreposição estranha */
+  z-index: 2;
+}

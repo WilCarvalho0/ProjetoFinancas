@@ -1,0 +1,173 @@
+/* ================= CONTAINER ================= */
+.alerts-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0e0e11, #0a0a0d);
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  text-align: center; /* centraliza texto */
+}
+
+/* ================= ANIMAÇÃO DE ENTRADA ================= */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+.fade-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* ================= CARD FORM ================= */
+.alert-form-card {
+  width: 100%;
+  max-width: 600px;
+  background-color: #151515;
+  padding: 2.2rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  margin-bottom: 2.5rem;
+  border: 1px solid #2a2a2a;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.alert-form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+}
+
+/* ================= FORM ================= */
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  flex-wrap: wrap;
+  justify-content: center; /* centraliza os campos */
+}
+
+.input-field,
+.select-field {
+  padding: 0.85rem 1rem;
+  background-color: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 150px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-field::placeholder {
+  color: #8a8a8a;
+}
+
+.input-field:focus,
+.select-field:focus {
+  outline: none;
+  border-color: #ff7a00;
+  box-shadow: 0 0 0 2px rgba(255, 122, 0, 0.2);
+}
+
+/* ================= BOTÃO SALVAR ================= */
+.btn-save {
+  background-color: #ff7a00;
+  color: #000000;
+  border: none;
+  padding: 0.85rem 1.8rem;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 1rem;
+}
+.btn-save:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+  box-shadow: 0 8px 20px rgba(255, 122, 0, 0.4);
+}
+
+/* ================= ALERT ITEM ================= */
+.alert-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0f0f0f;
+  padding: 1.2rem 1.6rem;
+  border-radius: 12px;
+  margin-top: 0.8rem;
+  border: 1px solid #2a2a2a;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.alert-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  background-color: #1a1a1a;
+}
+
+/* ================= TIPOS DE ALERTA ================= */
+.alert-item.positivo {
+  border-left: 4px solid #2ecc71;
+}
+.alert-item.negativo {
+  border-left: 4px solid #e74c3c;
+}
+.alert-item.neutro {
+  border-left: 4px solid #f1c40f;
+}
+
+/* ================= BOTÃO DELETE ================= */
+.btn-delete {
+  background: transparent;
+  color: #ff4d4f;
+  border: 1px solid #ff4d4f;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.btn-delete:hover {
+  background-color: #ff4d4f;
+  color: #000000;
+  transform: translateY(-1px);
+}
+
+/* ================= ALERT TEXT ================= */
+.alert-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.alert-desc {
+  color: #b5b5c9;
+  font-size: 0.9rem;
+}
+.alert-date {
+  font-size: 0.8rem;
+  color: #888;
+  text-align: right;
+}
+
+/* ================= EMPTY STATE ================= */
+.empty {
+  color: #b5b5c9;
+  font-style: italic;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ================= RESPONSIVO ================= */
+@media(max-width:600px){
+  .form-row { flex-direction: column; align-items: center; }
+  .btn-save { width: 100%; }
+  .alert-item { flex-direction: column; align-items: center; gap: 6px; }
+}

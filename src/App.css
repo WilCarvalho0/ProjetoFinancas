@@ -1,0 +1,115 @@
+/* ================= VARIÁVEIS GLOBAIS ================= */
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0a;
+  --bg-card: #101010;
+
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+
+  --color-accent: #ff7a00;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+
+  --border-default: #262626;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --transition-fast: 0.2s ease;
+  --transition-default: 0.3s ease;
+}
+
+/* ================= RESET GLOBAL ================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= HTML / BODY / ROOT ================= */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-primary);
+}
+
+/* ================= BODY ================= */
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  background: linear-gradient(
+    180deg,
+    var(--bg-secondary),
+    var(--bg-primary)
+  );
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= ROOT ================= */
+#root {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ================= LINKS ================= */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ================= BOTÕES ================= */
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* ================= INPUTS ================= */
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+/* ================= SCROLLBAR (CHROME / EDGE) ================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* ================= SELEÇÃO DE TEXTO ================= */
+::selection {
+  background-color: rgba(255, 122, 0, 0.25);
+  color: #ffffff;
+}
+
+/* ================= RESPONSIVO BASE ================= */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+}

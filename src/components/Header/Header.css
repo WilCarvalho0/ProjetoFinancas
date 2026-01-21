@@ -1,0 +1,210 @@
+/* ================================================= */
+/* RESET LOCAL */
+/* ================================================= */
+.main-header * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ================================================= */
+/* HEADER WRAPPER */
+/* ================================================= */
+.main-header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  padding: 20px 0;
+  background: transparent;
+  z-index: 1000;
+}
+
+/* ================================================= */
+/* CARD 3D DO HEADER */
+/* ================================================= */
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+
+  /* CARD 3D */
+  background: linear-gradient(
+    145deg,
+    #ff8a1d,
+    #ff7a00
+  );
+  border-radius: 16px;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* efeito sutil ao rolar */
+.main-header.scrolled .header-container {
+  box-shadow:
+    0 16px 45px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ================================================= */
+/* LOGO */
+/* ================================================= */
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-link {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.logo-link span {
+  color: #1a1a1a;
+}
+
+/* ================================================= */
+/* MENU */
+/* ================================================= */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-menu a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  position: relative;
+  padding: 6px 0;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.nav-menu a:hover {
+  opacity: 1;
+}
+
+/* underline elegante */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: #1a1a1a;
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+/* ================================================= */
+/* AÇÕES */
+/* ================================================= */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* BOTÃO LOGIN */
+.login-btn {
+  background: linear-gradient(145deg, #111, #000);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ================================================= */
+/* USUÁRIO LOGADO */
+/* ================================================= */
+.user-logged {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.user-logged strong {
+  color: #1a1a1a;
+}
+
+/* LOGOUT */
+.logout-btn {
+  background: transparent;
+  border: 1px solid #1a1a1a;
+  color: #1a1a1a;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #1a1a1a;
+  color: #ff7a00;
+}
+
+/* ================================================= */
+/* RESPONSIVO */
+/* ================================================= */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+  }
+
+  .header-container {
+    padding: 12px 18px;
+    gap: 20px;
+  }
+
+  .logo-link {
+    font-size: 1.15rem;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+}

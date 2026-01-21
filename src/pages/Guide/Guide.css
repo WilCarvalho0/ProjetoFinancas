@@ -1,0 +1,184 @@
+/* =========================
+   CONTAINER PRINCIPAL
+========================= */
+.guide-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  color: #ffffff;
+  background: linear-gradient(180deg, #0e0e11, #0a0a0d);
+
+  /* Entrada da página */
+  opacity: 0;
+  animation: pageFadeIn 0.8s ease forwards;
+}
+
+/* =========================
+   HEADER
+========================= */
+.guide-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.guide-header h1 {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  letter-spacing: -0.4px;
+}
+
+.guide-header p {
+  font-size: 1.05rem;
+  color: #b5b5c9;
+}
+
+/* =========================
+   SEÇÕES EM CARD
+========================= */
+.guide-section {
+  position: relative;
+  background: linear-gradient(160deg, #1b1b22, #14141a);
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+
+  /* Animação de entrada */
+  opacity: 0;
+  transform: translateY(24px);
+  animation: cardFadeIn 0.7s ease forwards;
+
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease;
+}
+
+/* Cascata */
+.guide-section:nth-child(2) { animation-delay: 0.1s; }
+.guide-section:nth-child(3) { animation-delay: 0.2s; }
+.guide-section:nth-child(4) { animation-delay: 0.3s; }
+.guide-section:nth-child(5) { animation-delay: 0.4s; }
+.guide-section:nth-child(6) { animation-delay: 0.5s; }
+
+/* =========================
+   BORDA LARANJA SUTIL
+========================= */
+.guide-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(120deg, transparent, #ff8c00, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.guide-section:hover::before {
+  opacity: 1;
+}
+
+/* =========================
+   HOVER
+========================= */
+.guide-section:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+}
+
+/* =========================
+   TEXTOS
+========================= */
+.guide-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: #ff8c00;
+}
+
+.guide-section p {
+  line-height: 1.6;
+  color: #d1d1e0;
+}
+
+/* =========================
+   LISTAS
+========================= */
+.investments-list {
+  margin-top: 12px;
+  padding-left: 18px;
+}
+
+.investments-list li {
+  margin-bottom: 8px;
+}
+
+.investments-list a {
+  color: #ffb347;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.investments-list a:hover {
+  color: #ff8c00;
+  padding-left: 6px;
+}
+
+/* =========================
+   VÍDEOS
+========================= */
+.videos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.video-link {
+  color: #ffb347;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.video-link:hover {
+  color: #ff8c00;
+  transform: translateX(6px);
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 768px) {
+  .guide-header h1 {
+    font-size: 2rem;
+  }
+
+  .guide-section {
+    padding: 22px;
+  }
+}
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

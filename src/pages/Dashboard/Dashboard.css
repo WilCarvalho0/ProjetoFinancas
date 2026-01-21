@@ -1,0 +1,323 @@
+/* ================= RESET BÁSICO ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg, #0a0a0a, #050505);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #ffffff;
+}
+
+/* ================= ANIMAÇÕES ================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================= CONTAINER ================= */
+.dashboard-container {
+  padding: 2.5rem 1.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* ================= HEADER ================= */
+.dashboard-header {
+  margin-bottom: 3rem;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.dashboard-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #f9fafb;
+  margin-bottom: 0.4rem;
+  transition: letter-spacing 0.3s ease;
+}
+
+.dashboard-header:hover h1 {
+  letter-spacing: 0.5px;
+}
+
+.dashboard-header p {
+  color: #9ca3af;
+  font-size: 1rem;
+  max-width: 620px;
+}
+
+/* ================= GRID DE CARDS ================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.8rem;
+  margin-bottom: 3.5rem;
+}
+
+/* ================= CARD ================= */
+.asset-card {
+  position: relative;
+  background: linear-gradient(160deg, #141414, #0f0f0f);
+  padding: 1.8rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  border-left: 4px solid #ff7a00;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+  opacity: 0;
+  animation: fadeScale 0.5s ease forwards;
+}
+
+.asset-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: radial-gradient(
+    circle at top left,
+    rgba(255, 122, 0, 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.asset-card:hover::after {
+  opacity: 1;
+}
+
+.asset-card:nth-child(1) { animation-delay: 0.1s; }
+.asset-card:nth-child(2) { animation-delay: 0.2s; }
+.asset-card:nth-child(3) { animation-delay: 0.3s; }
+.asset-card:nth-child(4) { animation-delay: 0.4s; }
+.asset-card:nth-child(5) { animation-delay: 0.5s; }
+
+.asset-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.8);
+  border-left-color: #ff9a3c;
+}
+
+.asset-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.asset-card h3 span {
+  color: #ff7a00;
+}
+
+/* ================= PREÇO ================= */
+.price {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin: 0.6rem 0 0.4rem;
+  color: #f9fafb;
+  transition: transform 0.3s ease;
+}
+
+.asset-card:hover .price {
+  transform: translateX(4px);
+}
+
+/* ================= STATUS ================= */
+.status {
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: opacity 0.2s ease;
+}
+
+.asset-card:hover .status {
+  opacity: 0.9;
+}
+
+.status.up {
+  color: #22c55e;
+}
+
+.status.down {
+  color: #ef4444;
+}
+
+/* ================= LINK ================= */
+.details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1.2rem;
+  color: #ff7a00;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.details-link::after {
+  content: "→";
+  transition: transform 0.2s ease;
+}
+
+.details-link:hover {
+  opacity: 0.85;
+  transform: translateX(3px);
+}
+
+.details-link:hover::after {
+  transform: translateX(4px);
+}
+
+/* ================= SEÇÃO DE AÇÕES ================= */
+.actions-section {
+  background: linear-gradient(160deg, #101010, #0b0b0b);
+  padding: 2rem;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.3s ease;
+
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.actions-section:hover {
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+}
+
+.actions-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+/* ================= BOTÕES E INPUT ================= */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ================= INPUT ================= */
+.search-input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #262626;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background-color: #0a0a0a;
+  color: #ffffff;
+  width: 220px;
+  transition: border 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: #6b7280;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #ff7a00;
+  box-shadow: 0 0 0 2px rgba(255, 122, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ================= BOTÕES ================= */
+.btn-primary,
+.btn-secondary,
+.btn-portfolio {
+  padding: 0.75rem 1.6rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-portfolio:hover {
+  transform: translateY(-2px);
+}
+
+/* Botão principal */
+.btn-primary {
+  background: linear-gradient(135deg, #ff7a00, #ff9a3c);
+  color: #000;
+  box-shadow: 0 8px 20px rgba(255, 122, 0, 0.35);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 35px rgba(255, 122, 0, 0.55);
+}
+
+/* Botão secundário */
+.btn-secondary {
+  background-color: transparent;
+  color: #ff7a00;
+  border: 2px solid #ff7a00;
+}
+
+.btn-secondary:hover {
+  background-color: #ff7a00;
+  color: #000;
+}
+
+/* Botão portfólio */
+.btn-portfolio {
+  background-color: #0b0b0b;
+  color: #ff7a00;
+  border: 2px solid #ff7a00;
+}
+
+.btn-portfolio:hover {
+  background-color: #ff7a00;
+  color: #000;
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 768px) {
+  .dashboard-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .actions-section {
+    padding: 1.5rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
